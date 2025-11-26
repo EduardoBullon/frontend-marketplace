@@ -36,33 +36,53 @@ export default async function ProductDetailPage({
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
       <Link
         href="/"
-        className="inline-block mb-6 text-gray-600 hover:text-gray-900 transition-colors"
+        className="inline-block mb-6 text-indigo-600 hover:text-indigo-800 font-medium transition-colors"
       >
         ← Volver a productos
       </Link>
 
-      <div className="bg-white border border-gray-200 rounded-lg p-8">
-        <h1 className="text-4xl font-bold text-gray-900 mb-4">
-          {product.nombre}
-        </h1>
-
-        <div className="text-3xl font-bold text-gray-900 mb-6">
-          ${product.precio}
-        </div>
-
-        {product.descripcion && (
-          <div className="mb-6">
-            <h2 className="text-lg font-semibold text-gray-900 mb-2">
-              Descripción
-            </h2>
-            <p className="text-gray-600 leading-relaxed">
-              {product.descripcion}
-            </p>
+      <div className="bg-white border-2 border-indigo-200 rounded-lg p-8 shadow-lg">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {/* Imagen del producto */}
+          <div className="w-full">
+            {product.imageUrl ? (
+              <img
+                src={product.imageUrl}
+                alt={product.nombre}
+                className="w-full h-auto rounded-lg border-2 border-indigo-200 shadow-md object-cover"
+              />
+            ) : (
+              <div className="w-full h-64 bg-gradient-to-br from-indigo-100 to-purple-100 rounded-lg border-2 border-indigo-200 flex items-center justify-center">
+                <span className="text-gray-400 text-lg">Sin imagen</span>
+              </div>
+            )}
           </div>
-        )}
 
-        <div className="pt-6 border-t border-gray-200 text-sm text-gray-500">
-          ID del producto: {product.id}
+          {/* Información del producto */}
+          <div>
+            <h1 className="text-4xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent mb-4">
+              {product.nombre}
+            </h1>
+
+            <div className="text-3xl font-bold text-purple-600 mb-6">
+              ${product.precio}
+            </div>
+
+            {product.descripcion && (
+              <div className="mb-6">
+                <h2 className="text-lg font-semibold text-gray-900 mb-2">
+                  Descripción
+                </h2>
+                <p className="text-gray-600 leading-relaxed">
+                  {product.descripcion}
+                </p>
+              </div>
+            )}
+
+            <div className="pt-6 border-t border-indigo-200 text-sm text-indigo-600">
+              ID del producto: {product.id}
+            </div>
+          </div>
         </div>
       </div>
     </div>
